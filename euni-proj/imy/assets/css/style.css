@@ -1,0 +1,119 @@
+:root{--bg:#09090b;--bg2:#17171b;--card:#121215;--line:#38383f;--ink:#f4f4f5;--mute:#a3a3ad;--acc:#d62839;--accink:#fff;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#09090b;--card:#121215;--ink:#f4f4f5}}
+:root[data-theme="dark"]{--bg:#09090b;--card:#121215;--ink:#f4f4f5}
+html,body{height:100%;margin:0}
+body{background:radial-gradient(1200px 700px at 20% 10%,var(--bg2),var(--bg));color:var(--ink);font:15px/1.5 Manrope,"Segoe UI",system-ui,sans-serif;overflow-x:hidden}
+.card{width:min(90vw,400px);margin:70px auto 40px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:30px 26px 24px;box-shadow:0 30px 80px rgba(0,0,0,.45)}
+h1{font:400 34px/1.1 "DM Serif Display",Georgia,serif;margin:0 0 4px}
+.sub{color:var(--mute);margin:0 0 18px}
+label{display:block;font-weight:600;font-size:13px;margin:14px 0 6px}
+input,select{width:100%;box-sizing:border-box;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:11px 12px}
+input[readonly]{cursor:pointer}
+#a{font-family:ui-monospace,Menlo,Consolas,monospace}
+.hint{font-size:12px;color:var(--mute);margin-top:6px;min-height:18px}
+.hint.ok{color:var(--acc)}
+:focus-visible{outline:2px solid var(--acc);outline-offset:1px}
+.btnwrap{position:relative;height:48px;margin-top:22px}
+#go{position:absolute;inset:0;width:100%;font:600 15px Manrope,sans-serif;color:var(--accink);background:var(--acc);border:0;border-radius:10px;cursor:pointer;transition:translate .28s cubic-bezier(.2,1.6,.4,1);z-index:5}
+#msg{min-height:22px;margin:12px 0 0;font-size:13px;text-align:center;color:var(--mute)}
+#msg a{color:var(--acc)}
+#dark{position:fixed;top:calc(16px + env(safe-area-inset-top,0px));right:16px;font:600 13px Manrope,sans-serif;color:var(--mute);background:var(--card);border:1px solid var(--line);border-radius:20px;padding:7px 14px;cursor:pointer;z-index:10}
+.modal{position:fixed;inset:0;background:rgba(3,8,9,.92);display:none;place-items:center;z-index:50;padding:16px}
+.modal.on{display:grid}
+.mbox{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px;width:min(96vw,760px);max-height:92vh;overflow:auto;text-align:center;box-shadow:0 30px 100px rgba(0,0,0,.65)}
+.board{display:grid;grid-template-columns:repeat(8,1fr);width:min(80vw,304px);margin:10px auto;border:1px solid var(--line)}
+.sq{aspect-ratio:1;border:0;font-size:min(7vw,26px);line-height:1;padding:0;cursor:pointer;color:#111}
+.sq.l{background:#d9c9a3}.sq.d{background:#8a6f4a}.sq.pick{outline:3px solid #2bd;outline-offset:-3px}
+#void{position:fixed;inset:0;z-index:99;background:#000;color:#fff;display:none;align-items:center;justify-content:center;flex-direction:column;gap:14px;cursor:pointer;opacity:0;transition:opacity .6s}
+#void.on{display:flex}#void.show{opacity:1}
+#dimg{display:block;width:auto;height:auto;max-width:min(70vw,480px);max-height:min(48vh,320px);object-fit:contain;border-radius:12px}
+#dtext{font-size:14px;letter-spacing:.04em;opacity:.8}
+
+.tong-title{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;font-size:12px;text-transform:uppercase;letter-spacing:.12em;color:var(--mute)}
+.tong-title span{color:var(--acc)}
+.tong-help{font-size:13px;color:var(--mute);margin:8px 0 12px}
+#tongprogress{font-size:14px;font-weight:700;color:var(--acc);margin:8px 0}
+.tong-bot,.tong-player{margin:10px 0}
+.tong-bot>div,.tong-cards{min-height:82px;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px;margin-top:8px}
+.tong-table{height:62px;margin:8px 0;border:1px dashed var(--line);border-radius:50%;display:grid;place-items:center;color:var(--mute);font-size:11px;letter-spacing:.18em}
+.bot-card{display:inline-grid;place-items:center;width:58px;height:76px;border-radius:8px;background:#24363a;border:1px solid var(--line);color:var(--mute);font-size:9px}
+.tong-card{width:70px;height:92px;border:1px solid #bdb39d;border-radius:9px;background:#f7f2df;color:#161616;font-family:Georgia,serif;font-size:24px;font-weight:700;cursor:pointer}
+.tong-card.red{color:#a42626}
+.tong-card.selected{transform:translateY(-7px);box-shadow:0 0 0 3px var(--acc);border-color:var(--acc)}
+.tong-card span,.tong-card small{display:block}
+.tong-card small{font-size:20px;line-height:1}
+#tongstatus{min-height:20px;margin:12px 0 8px;color:var(--mute);font-size:13px}
+.tong-button{border:0;border-radius:8px;padding:9px 14px;margin:2px;font:600 13px Manrope,sans-serif;background:var(--acc);color:var(--accink);cursor:pointer}
+.tong-button:disabled{opacity:.55;cursor:default}
+.hint-button{background:var(--line);color:var(--ink)}
+@media(max-width:560px){
+  .mbox{padding:18px 12px}
+  .tong-card{width:58px;height:78px;font-size:21px}
+  .bot-card{width:46px;height:64px}
+  .tong-bot>div,.tong-cards{gap:5px}
+}
+
+.mbox:has(.casino-felt){width:min(97vw,1100px);padding:0;background:#251a0d;border:2px solid #c9a65a;border-radius:22px}
+.casino-header{min-height:44px;padding:8px 18px;display:flex;justify-content:space-between;align-items:center;gap:8px;background:linear-gradient(90deg,#09291f,#60481c,#09291f);color:#f4e3b2;font-size:11px;letter-spacing:.13em}
+.casino-header strong{color:#fff;font-size:12px}
+.casino-felt{position:relative;overflow:hidden;padding:18px clamp(12px,3vw,34px) 20px;background:radial-gradient(ellipse at center,#176343 0,#0d5035 56%,#083b29 100%);border:9px solid #765221;border-radius:22px;box-shadow:inset 0 0 0 2px #c9a55c,inset 0 0 50px rgba(0,0,0,.4)}
+.casino-felt:before{content:"";position:absolute;inset:8px;border:1px solid rgba(226,190,108,.3);border-radius:16px;pointer-events:none}
+.casino-felt>*{position:relative}
+.casino-felt .tong-title{color:#f2dda5}
+.casino-felt .tong-title span{color:#edc974}
+.casino-felt>b{color:#fff7dc;font-size:20px}
+.casino-felt .tong-help{color:#d2e7d8}
+.casino-pot{position:absolute!important;right:22px;top:56px;display:flex;align-items:center;gap:2px;color:#edcf82;font-size:10px}
+.casino-pot span{margin-right:7px;letter-spacing:.12em}
+.casino-pot i{display:grid;place-items:center;width:22px;height:22px;border:2px dashed #ffe49a;border-radius:50%;background:#a52a35;color:#fff;font-style:normal}
+#tongscore{margin:8px 0 4px;color:#fff2c7;font-weight:700;letter-spacing:.08em}
+.tong-meter{height:5px;max-width:440px;margin:0 auto 8px;background:rgba(0,0,0,.3);border-radius:9px;overflow:hidden}
+.tong-meter span{display:block;width:25%;height:100%;background:#e2c36e;transition:width .25s ease}
+.bot-meter span{background:#d07772}
+.casino-felt .tong-bot,.casino-felt .tong-player{color:#ffefc4;text-shadow:0 1px 2px #000}
+.casino-felt .tong-table{height:42px;margin:4px auto;max-width:460px;border:1px solid rgba(232,207,144,.4);color:#d2c38c;background:rgba(0,0,0,.1)}
+.casino-felt .tong-card{box-shadow:0 3px 6px rgba(0,0,0,.45)}
+.casino-felt .tong-card.selected{transform:translateY(-11px);box-shadow:0 0 0 3px #f0cf75,0 8px 12px rgba(0,0,0,.45)}
+.casino-felt .tong-cards{max-width:840px;margin-left:auto;margin-right:auto}
+.casino-felt .bot-card{background:repeating-linear-gradient(45deg,#76212b,#76212b 5px,#9a3037 5px,#9a3037 10px);border:2px solid #e2c36e;color:#ffe9b2;box-shadow:0 3px 6px rgba(0,0,0,.4)}
+#tongstatus{color:#f3dfae}
+.tong-button{padding:11px 20px;box-shadow:0 3px 0 #75551b}
+.tong-button:active{transform:translateY(2px);box-shadow:0 1px 0 #75551b}
+.hint-button{background:#34463a;color:#fff1cf}
+.payment-modal{z-index:75;background:rgba(0,0,0,.82);backdrop-filter:blur(5px)}
+.payment-box{width:min(92vw,420px);overflow:hidden;border:1px solid #d6deea;border-radius:18px;background:#fff;color:#17233a;box-shadow:0 28px 90px rgba(0,0,0,.45);text-align:left}
+.payment-header{display:flex;align-items:center;gap:12px;padding:16px 18px;background:linear-gradient(110deg,#fff,#edf4ff);border-bottom:1px solid #dce5f1}
+.payment-mark{display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:#1769e0;color:white;font-size:23px;font-weight:700}
+.payment-header div{display:grid;gap:2px}
+.payment-header strong{font-size:12px;letter-spacing:.1em}
+.payment-header small{color:#1769e0;font-size:10px;letter-spacing:.12em}
+.payment-close{margin-left:auto;border:0;background:transparent;color:#64748b;font-size:25px;cursor:pointer}
+.payment-content{padding:22px}
+.payment-secure{margin:0;color:#1769e0;font-size:10px;font-weight:700;letter-spacing:.14em}
+.payment-content h2{margin:8px 0;font-size:23px}
+.payment-description{margin:0 0 18px;color:#64748b;font-size:13px}
+.payment-summary{display:flex;justify-content:space-between;align-items:center;padding:15px 0;border-top:1px solid #e2e8f0;border-bottom:1px solid #e2e8f0}
+.payment-summary div{display:grid;gap:4px}
+.payment-summary span{font-size:14px;font-weight:600}
+.payment-summary small{color:#64748b;font-size:11px}
+.payment-summary strong{font-size:20px}
+.payment-method{display:flex;align-items:center;gap:9px;padding:14px 0;font-size:12px}
+.payment-method strong{margin-left:auto;color:#1769e0}
+.method-icon{display:grid;place-items:center;width:24px;height:24px;border:1px solid #1769e0;border-radius:50%;color:#1769e0}
+.payment-disclaimer{padding:10px 12px;border:1px solid #bfdbfe;border-radius:8px;background:#eff6ff;color:#344b6b;font-size:11px;line-height:1.45}
+.payment-primary,.payment-secondary{width:100%;margin-top:8px;padding:12px;border-radius:9px;font:600 13px Manrope,sans-serif;cursor:pointer}
+.payment-primary{border:0;background:#1769e0;color:#fff}
+.payment-primary:hover{background:#0f56c4}
+.payment-secondary{border:1px solid #d6deea;background:#f8fafc;color:#334155}
+.payment-joke{margin:16px 0;padding:14px;border-left:3px solid #1769e0;background:#eff6ff;font-size:16px;font-weight:700}
+@media(max-width:700px){
+  .casino-header{font-size:9px;letter-spacing:.06em}
+  .casino-header strong{font-size:10px}
+  .casino-felt{border-width:5px;padding:16px 8px}
+  .casino-pot{position:static!important;justify-content:center;margin:8px auto}
+  .casino-felt>b{font-size:17px}
+  .tong-card{width:49px;height:68px;font-size:18px}
+  .tong-card small{font-size:17px}
+  .bot-card{width:38px;height:54px}
+  .tong-bot>div,.tong-cards{gap:4px}
+}
